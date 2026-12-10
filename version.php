@@ -23,8 +23,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$plugin->version = 2026061702;
+$plugin->requires = 2025100600.00; // Require Moodle 5.1.
+$plugin->supported = [501, 503];
 $plugin->component = 'block_qrcode';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->release   = 'v5.2-r1';
-$plugin->version = 2026061702;
-$plugin->requires = 2025041400.00; // Require Moodle 5.0.
