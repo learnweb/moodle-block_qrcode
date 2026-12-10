@@ -24,7 +24,7 @@ Feature: Display the QR code block
   Scenario: Only enrolled students are able to see the QR code and they don't see the download button
     Given I log in as "student1"
     And I am on "Course 1" course homepage
-    Then I should see the qrcode
+    Then ".block_qrcode-code" "css_element" should be visible
     And "Download" "button" should not exist
     And I log out
     And I log in as "student2"
