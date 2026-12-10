@@ -23,7 +23,6 @@
  */
 
 defined('MOODLE_INTERNAL') || die;
-require_once($CFG->dirroot . '/blocks/qrcode/lib.php');
 
 if ($ADMIN->fulltree) {
     $setting = new admin_setting_configtext(
@@ -33,8 +32,6 @@ if ($ADMIN->fulltree) {
         '',
         PARAM_URL
     );
-
-    $setting->set_updatedcallback('block_qrcode_clear_cache');
 
     $settings->add($setting);
 

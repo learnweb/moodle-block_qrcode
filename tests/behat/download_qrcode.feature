@@ -21,5 +21,5 @@ Feature: Download QR code as .png file
   Scenario: Teacher sees the QR code and clicks on the Download button
     Given I log in as "teacher1"
     And I am on "Course 1" course homepage
-    Then I should see the qrcode
+    Then ".block_qrcode-code" "css_element" should be visible
     And "Download" "button" should exist
