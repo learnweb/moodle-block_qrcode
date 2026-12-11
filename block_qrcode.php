@@ -14,18 +14,11 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-/**
- * This file contains a class to build a QR code block.
- *
- * @package block_qrcode
- * @copyright 2017 T Gunkel
- * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
+use block_qrcode\local\generator;
+use core\url;
 
 /**
- * Class block_qrcode
- *
- * Displays a QR code with a link to the course page.
+ * Displays a QR code that leads to the current course, activity or course category.
  *
  * @package block_qrcode
  * @copyright 2017 T Gunkel
@@ -40,89 +33,60 @@ class block_qrcode extends block_base {
     }
 
     /**
-     * Returns the content object.
+     * Returns the block content: the QR code of the page the block is shown on.
      *
-     * @return  object $this->content
+     * @return stdClass
      */
     public function get_content() {
+        global $OUTPUT;
+
         if ($this->content !== null) {
             return $this->content;
         }
 
-        // Record the current course and page.
-        global $COURSE;
-
-        $this->content = new stdClass();
-        $this->content->text = '';
-
-        // Displays the block.
-        /** @var block_qrcode_renderer $renderer */
-        $renderer = $this->page->get_renderer('block_qrcode');
-
-        // Check if we're on an activity page.
-        $modulecontextid = $this->page->cm ? $this->page->cm->id : null;
-        $qrcode = $renderer->display_image($COURSE->id, $this->instance->id, $modulecontextid);
-        $this->content->text .= $qrcode;
-
-        // Students can't see the download button.
-        if (has_capability('block/qrcode:download', $this->context)) {
-            $this->content->text .= '<br><br>';
-            $this->content->text .= $renderer->display_download_section($COURSE->id, $this->instance->id, $modulecontextid);
-        }
-
-        $this->page->requires->js_call_amd('block_qrcode/fullscreenqrcode', 'init', [$qrcode]);
-
+        $uselogo = (bool) get_config('block_qrcode', 'use_logo');
+        $url = $this->get_target_url();
+        $this->content = (object) [
+            'text' => $OUTPUT->render_from_template('block_qrcode/qrcode', [
+                'svg' => generator::svg($url->out(false), $uselogo),
+            ]),
+            'footer' => '',
+        ];
         return $this->content;
     }
 
     /**
-     * The block is available at course-view and activity pages.
+     * Returns the URL the QR code leads to, depending on where the block is shown.
      *
-     * @return array of applicable formats
+     * @return url
      */
-    public function applicable_formats() {
-        return ['course-view' => true, 'mod' => true, 'my' => false];
+    private function get_target_url(): url {
+        $context = $this->page->context;
+        [$path, $params] = match ($context->contextlevel) {
+            CONTEXT_MODULE => ["/mod/{$this->page->cm->modname}/view.php", ['id' => $this->page->cm->id]],
+            CONTEXT_COURSE => ['/course/view.php', ['id' => $this->page->course->id]],
+            CONTEXT_COURSECAT => ['/course/index.php', ['categoryid' => $context->instanceid]],
+            default => ['/course/index.php', []],
+        };
+        $wwwroot = get_config('block_qrcode', 'custom_wwwroot');
+        return new url($wwwroot . $path, $params + ['utm_source' => 'block_qrcode']);
     }
 
     /**
-     * Tells moodle, that the qrcode block has a settings file.
-     * @return bool true
+     * The block is available on course, activity and course category pages.
+     *
+     * @return array
+     */
+    public function applicable_formats() {
+        return ['course-view' => true, 'mod' => true, 'course-index-category' => true, 'my' => false];
+    }
+
+    /**
+     * The block has admin settings.
+     *
+     * @return bool
      */
     public function has_config() {
         return true;
-    }
-
-    /**
-     * method for saving custom logos in database
-     * @param mixed $data
-     * @param  bool $nolongerused
-     * @return void
-     * @throws coding_exception
-     */
-    public function instance_config_save($data, $nolongerused = false) {
-
-        if (isset($data->customlogosvg)) {
-            // Saves logo from the customlogosvg filearea.
-            file_save_draft_area_files(
-                $data->customlogosvg,
-                $this->context->id,
-                'block_qrcode',
-                'customlogosvg',
-                0,
-                ['subdirs' => 0, 'maxfiles' => 1]
-            );
-        }
-        if (isset($data->customlogopng)) {
-            // Saves files from the customlogopng filearea.
-            file_save_draft_area_files(
-                $data->customlogopng,
-                $this->context->id,
-                'block_qrcode',
-                'customlogopng',
-                0,
-                ['subdirs' => 0, 'maxfiles' => 1]
-            );
-        }
-        return parent::instance_config_save($data, $nolongerused);
     }
 }
