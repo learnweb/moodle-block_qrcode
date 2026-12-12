@@ -22,19 +22,11 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use block_qrcode\local\logo;
+
 defined('MOODLE_INTERNAL') || die;
 
 if ($ADMIN->fulltree) {
-    $setting = new admin_setting_configtext(
-        'block_qrcode/custom_wwwroot',
-        new lang_string('customwwwroot', 'block_qrcode'),
-        new lang_string('customwwwroot_desc', 'block_qrcode', $CFG->wwwroot),
-        '',
-        PARAM_URL
-    );
-
-    $settings->add($setting);
-
     $settings->add(new admin_setting_configcheckbox(
         'block_qrcode/use_logo',
         new lang_string('use_logo', 'block_qrcode'),
@@ -43,27 +35,26 @@ if ($ADMIN->fulltree) {
     ));
 
     $settings->add(new admin_setting_configstoredfile(
-        'block_qrcode/logofile_png',
-        get_string('logofile_png', 'block_qrcode'),
-        '',
-        'logo_png',
+        'block_qrcode/logo',
+        new lang_string('logo', 'block_qrcode'),
+        new lang_string('logo_desc', 'block_qrcode'),
+        'logo',
         0,
-        ['accepted_types' => '.png']
-    ));
-
-    $settings->add(new admin_setting_configstoredfile(
-        'block_qrcode/logofile_svg',
-        get_string('logofile_svg', 'block_qrcode'),
-        '',
-        'logo_svg',
-        0,
-        ['accepted_types' => '.svg']
+        logo::UPLOAD_OPTIONS
     ));
 
     $settings->add(new admin_setting_configcheckbox(
         'block_qrcode/allow_customlogo',
-        get_string('allow_customlogo', 'block_qrcode'),
-        get_string('allow_customlogo_help', 'block_qrcode'),
+        new lang_string('allow_customlogo', 'block_qrcode'),
+        new lang_string('allow_customlogo_help', 'block_qrcode'),
         '0'
+    ));
+
+    $settings->add(new admin_setting_configtext(
+        'block_qrcode/custom_wwwroot',
+        new lang_string('customwwwroot', 'block_qrcode'),
+        new lang_string('customwwwroot_desc', 'block_qrcode', $CFG->wwwroot),
+        '',
+        PARAM_URL
     ));
 }
