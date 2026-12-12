@@ -15,6 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 use block_qrcode\local\generator;
+use block_qrcode\local\logo;
 use core\url;
 
 /**
@@ -44,11 +45,13 @@ class block_qrcode extends block_base {
             return $this->content;
         }
 
-        $uselogo = (bool) get_config('block_qrcode', 'use_logo');
+        // Setting of this block instance. Unedited blocks follow use_logo.
+        $uselogo = (bool) ($this->config->uselogo ?? get_config('block_qrcode', 'use_logo'));
+        $logo = $uselogo ? logo::for_block($this->context) : null;
         $url = $this->get_target_url();
         $this->content = (object) [
             'text' => $OUTPUT->render_from_template('block_qrcode/qrcode', [
-                'svg' => generator::svg($url->out(false), $uselogo),
+                'svg' => generator::svg($url->out(false), $logo),
             ]),
             'footer' => '',
         ];
@@ -70,6 +73,22 @@ class block_qrcode extends block_base {
         };
         $wwwroot = get_config('block_qrcode', 'custom_wwwroot');
         return new url($wwwroot . $path, $params + ['utm_source' => 'block_qrcode']);
+    }
+
+    /**
+     * Saves the block settings, and the uploaded logo in the block's own context.
+     *
+     * @param stdClass $data
+     * @param bool $nolongerused
+     */
+    public function instance_config_save($data, $nolongerused = false) {
+        $config = clone($data);
+        // Teacher's own logo (if the admin allows it): a draft area id, so move the file to the block context, drop the id.
+        if (isset($config->logo)) {
+            file_save_draft_area_files($config->logo, $this->context->id, 'block_qrcode', 'customlogo', 0, logo::UPLOAD_OPTIONS);
+            unset($config->logo);
+        }
+        parent::instance_config_save($config, $nolongerused);
     }
 
     /**

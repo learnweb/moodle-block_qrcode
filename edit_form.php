@@ -23,9 +23,7 @@
  */
 
 /**
- * Class block_qrcode_form
- *
- * Moodle form for editing a qrcode block.
+ * Form for editing a QR code block: logo on or off and, if the admin allows it, an own logo.
  *
  * @package block_qrcode
  * @copyright 2017 T Gunkel
@@ -33,74 +31,48 @@
  */
 class block_qrcode_edit_form extends block_edit_form {
     /**
-     * Form definition
-     * @param object $mform moodleform
+     * Adds the fields of the QR code block.
+     *
+     * @param MoodleQuickForm $mform
      */
     protected function specific_definition($mform) {
         $mform->addElement('header', 'configheader', get_string('editblock', 'block_qrcode'));
 
-        // Checkbox for using default settings or not.
-        $mform->addElement('advcheckbox', 'config_usedefault', get_string('usedefault', 'block_qrcode'));
-        $mform->setDefault('config_usedefault', true);
-        $mform->setType('config_usedefault', PARAM_BOOL);
+        $mform->addElement('advcheckbox', 'config_uselogo', get_string('uselogo', 'block_qrcode'), '', [
+            'parentclass' => 'form-switch',
+        ]);
+        $mform->setDefault('config_uselogo', (bool) get_config('block_qrcode', 'use_logo'));
+        $mform->setType('config_uselogo', PARAM_BOOL);
 
-        // Checkbox for displaying the logo or not.
-        $mform->addElement('advcheckbox', 'config_instc_uselogo', get_string('instc_uselogo', 'block_qrcode'));
-        $mform->disabledIf('config_instc_uselogo', 'config_usedefault', 'checked');
-        $mform->setDefault('config_instc_uselogo', true);
-        $mform->setType('config_instc_uselogo', PARAM_BOOL);
-
-        // If the admin settings don't allow a customlogo, the upload option should be disabled.
-        if (get_config('block_qrcode', 'allow_customlogo') == 1) {
-            // File Area for Customlogo as svg.
+        if (get_config('block_qrcode', 'allow_customlogo')) {
             $mform->addElement(
                 'filemanager',
-                'config_customlogosvg',
-                get_string('customfilesvg', 'block_qrcode'),
+                'config_logo',
+                get_string('customlogo', 'block_qrcode'),
                 null,
-                [
-                    'subdirs' => 0,
-                    'areamaxbytes' => 10485760,
-                    'maxfiles' => 1,
-                    'accepted_types' => ['.svg'],
-                ]
+                \block_qrcode\local\logo::UPLOAD_OPTIONS
             );
-
-            $mform->addElement('checkbox', 'uploadpng', get_string('uploadpng', 'block_qrcode'));
-
-            // File Area for Customlogo as png.
-            $mform->addElement(
-                'filemanager',
-                'config_customlogopng',
-                get_string('customfilepng', 'block_qrcode'),
-                null,
-                [
-                    'subdirs' => 0,
-                    'areamaxbytes' => 10485760,
-                    'maxfiles' => 1,
-                    'accepted_types' => ['.png'],
-                ]
-            );
-
-            // Only the svg custom logo is displayed in the Qr code.
-            // Therefore, the file area for .png is hidden until the checkbox is checked,
-            // in order to discourage uploading only a .png file.
-            $mform->hideIf('config_customlogopng', 'uploadpng', 'notchecked');
+            $mform->addElement('static', 'customlogo_desc', '', get_string('customlogo_desc', 'block_qrcode'));
+            $mform->hideIf('config_logo', 'config_uselogo');
+            $mform->hideIf('customlogo_desc', 'config_uselogo');
         }
     }
 
     /**
-     * Copies existing logos into draft areas.
-     * @param mixed $defaults
-     * @return void
+     * Copies the block's own logo into a draft area, so the file manager shows it.
+     *
+     * @param stdClass $defaults
+     * @return stdClass
      */
-    public function set_data($defaults) {
-        $draftitemidsvg = file_get_submitted_draft_itemid('customlogosvg');
-        $draftitemidpng = file_get_submitted_draft_itemid('customlogopng');
-        file_prepare_draft_area($draftitemidsvg, $defaults->parentcontextid, 'block_qrcode', 'customlogosvg', 0);
-        file_prepare_draft_area($draftitemidpng, $defaults->parentcontextid, 'block_qrcode', 'customlogopng', 0);
-        $defaults->customlogosvg = $draftitemidsvg;
-        $defaults->customlogopng = $draftitemidpng;
-        parent::set_data($defaults);
+    protected function prepare_defaults(stdClass $defaults): stdClass {
+        $defaults = parent::prepare_defaults($defaults);
+        if (get_config('block_qrcode', 'allow_customlogo')) {
+            $draftitemid = file_get_submitted_draft_itemid('config_logo');
+            // A new block has no context yet, so it has no logo either.
+            $contextid = $this->block->context->id ?? null;
+            file_prepare_draft_area($draftitemid, $contextid, 'block_qrcode', 'customlogo', $contextid ? 0 : null);
+            $defaults->config_logo = $draftitemid;
+        }
+        return $defaults;
     }
 }

@@ -16,8 +16,6 @@
 
 namespace block_qrcode\local;
 
-use core\context;
-
 /**
  * Creates QR codes as SVG and keeps them in the cache.
  *
@@ -30,52 +28,20 @@ class generator {
      * Returns the QR code for a URL as SVG, from the cache if possible.
      *
      * @param string $url the URL to encode
-     * @param bool $uselogo whether to show a logo in the center
+     * @param logo|null $logo the logo in the center, null for none
      * @return string
      */
-    public static function svg(string $url, bool $uselogo = false): string {
-        $logo = $uselogo ? self::get_logo_file() : null;
-
+    public static function svg(string $url, ?logo $logo = null): string {
         // The key covers everything the image depends on, so the cache never needs to be purged.
-        $logokey = match (true) {
-            !$uselogo => 'none',
-            $logo !== null => $logo->get_contenthash(),
-            default => 'moodle',
-        };
-        $key = sha1($url . '|' . $logokey);
+        $key = sha1($url . '|' . ($logo?->key() ?? 'none'));
 
         $cache = \cache::make('block_qrcode', 'qrcodes');
         $svg = $cache->get($key);
         if ($svg === false) {
-            $logouri = $uselogo ? self::get_logo_uri($logo) : null;
-            $matrix = encoder::encode($url, withlogo: $logouri !== null);
-            $svg = svg_writer::write($matrix, $logouri);
+            $matrix = encoder::encode($url, withlogo: $logo !== null);
+            $svg = svg_writer::write($matrix, $logo?->uri());
             $cache->set($key, $svg);
         }
         return $svg;
-    }
-
-    /**
-     * Returns the logo uploaded by the administrator, if there is one.
-     *
-     * @return \stored_file|null
-     */
-    private static function get_logo_file(): ?\stored_file {
-        $files = get_file_storage()->get_area_files(context\system::instance()->id, 'block_qrcode', 'logo', 0, 'itemid', false);
-        return reset($files) ?: null;
-    }
-
-    /**
-     * Returns the logo as data URI: the uploaded one, or the Moodle logo.
-     *
-     * @param \stored_file|null $file the logo uploaded by the administrator
-     * @return string
-     */
-    private static function get_logo_uri(?\stored_file $file): string {
-        global $CFG;
-        if ($file !== null) {
-            return 'data:' . $file->get_mimetype() . ';base64,' . base64_encode($file->get_content());
-        }
-        return 'data:image/svg+xml;base64,' . base64_encode(file_get_contents($CFG->dirroot . '/blocks/qrcode/pix/moodlelogo.svg'));
     }
 }
