@@ -1,0 +1,41 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+{{!
+    @template block_qrcode/preview
+
+    Preview of the QR code with a newly uploaded logo, before the form is saved. Hidden until a logo is uploaded.
+
+    Context variables required for this template:
+    * url - The URL of the QR code
+    * logofield - Name of the file manager field holding the draft item id
+
+    Example context (json):
+    {
+        "url": "https://moodle.example.org/course/view.php?id=12345&utm_source=block_qrcode",
+        "logofield": "config_logo"
+    }
+}}
+<div class="block_qrcode-preview d-none" data-region="block_qrcode-preview" data-url="{{url}}">
+    <p class="form-text">{{#str}}preview, block_qrcode{{/str}}</p>
+    <div data-region="code"></div>
+</div>
+{{#js}}
+    require(['block_qrcode/preview'], function(preview) {
+        preview.init('{{logofield}}');
+    });
+{{/js}}

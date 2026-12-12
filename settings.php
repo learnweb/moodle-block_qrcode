@@ -43,6 +43,8 @@ if ($ADMIN->fulltree) {
         logo::UPLOAD_OPTIONS
     ));
 
+    $settings->add(new \block_qrcode\admin\setting_preview());
+
     $settings->add(new admin_setting_configcheckbox(
         'block_qrcode/allow_customlogo',
         new lang_string('allow_customlogo', 'block_qrcode'),

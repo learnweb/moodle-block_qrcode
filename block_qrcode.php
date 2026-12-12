@@ -71,7 +71,7 @@ class block_qrcode extends block_base {
      *
      * @return url
      */
-    private function get_target_url(): url {
+    public function get_target_url(): url {
         $context = $this->page->context;
         [$path, $params] = match ($context->contextlevel) {
             CONTEXT_MODULE => ["/mod/{$this->page->cm->modname}/view.php", ['id' => $this->page->cm->id]],
