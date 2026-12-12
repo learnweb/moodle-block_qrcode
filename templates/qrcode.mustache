@@ -17,16 +17,41 @@
 {{!
     @template block_qrcode/qrcode
 
-    Displays the QR code that leads to the course or activity.
+    Displays the QR code that leads to the course, activity or course category, and a button to download it.
 
     Context variables required for this template:
     * svg - The QR code as SVG markup, see \block_qrcode\local\svg_writer
+    * url - The URL the QR code leads to
+    * filename - Name for downloaded files, without size and extension
+    * instanceid - Id of the block instance, to keep element ids unique
+    * candownload - Whether the user may download the QR code
 
     Example context (json):
     {
-        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 29 29\"><rect width=\"29\" height=\"29\" fill=\"#fff\"/><path fill=\"#000\" d=\"M4 4h7v7h-7z\"/></svg>"
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 29 29\"><rect width=\"29\" height=\"29\" fill=\"#fff\"/><path fill=\"#000\" d=\"M4 4h7v7h-7z\"/></svg>",
+        "url": "https://moodle.example.org/course/view.php?id=2&utm_source=block_qrcode",
+        "filename": "QrCode_EX101",
+        "instanceid": 4,
+        "candownload": true
     }
 }}
-<div class="block_qrcode-code" role="img" aria-label="{{#str}}img_tag_alt, block_qrcode{{/str}}">
-    {{{svg}}}
+<div data-region="block_qrcode" data-url="{{url}}" data-filename="{{filename}}" data-instanceid="{{instanceid}}">
+    <div class="block_qrcode-code" role="img" aria-label="{{#str}}img_tag_alt, block_qrcode{{/str}}">
+        {{{svg}}}
+    </div>
+    {{#candownload}}
+        <div class="d-flex justify-content-end mt-1">
+            <button type="button" class="btn btn-icon" data-action="block_qrcode/download"
+                title="{{#str}}downloadqrcode, block_qrcode{{/str}}" aria-label="{{#str}}downloadqrcode, block_qrcode{{/str}}">
+                {{#pix}}t/download, core{{/pix}}
+            </button>
+        </div>
+    {{/candownload}}
 </div>
+{{#candownload}}
+    {{#js}}
+        require(['block_qrcode/download'], function(download) {
+            download.init({{instanceid}});
+        });
+    {{/js}}
+{{/candownload}}
