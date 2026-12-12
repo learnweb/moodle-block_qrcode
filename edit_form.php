@@ -55,7 +55,26 @@ class block_qrcode_edit_form extends block_edit_form {
             $mform->addElement('static', 'customlogo_desc', '', get_string('customlogo_desc', 'block_qrcode'));
             $mform->hideIf('config_logo', 'config_uselogo');
             $mform->hideIf('customlogo_desc', 'config_uselogo');
+
+            // Filled in by display().
+            $mform->addElement('static', 'preview', '', '');
+            $mform->hideIf('preview', 'config_uselogo');
         }
+    }
+
+    /**
+     * Fills in the logo preview. Rendered here and not in specific_definition(): a dynamic form drops the JavaScript
+     * required before it is displayed.
+     */
+    public function display() {
+        global $OUTPUT;
+        if ($this->_form->elementExists('preview')) {
+            $this->_form->getElement('preview')->setText($OUTPUT->render_from_template('block_qrcode/preview', [
+                'url' => $this->block->get_target_url()->out(false),
+                'logofield' => 'config_logo',
+            ]));
+        }
+        parent::display();
     }
 
     /**

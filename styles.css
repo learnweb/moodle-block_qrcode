@@ -7,6 +7,14 @@
     border-radius: .5rem;
 }
 
+.block_qrcode-preview svg {
+    display: block;
+    width: 100%;
+    max-width: 12rem;
+    height: auto;
+    border-radius: .5rem;
+}
+
 /* Show logo switch in the block settings: line it up with the other fields. */
 .fitem.form-switch {
     padding-left: 0;

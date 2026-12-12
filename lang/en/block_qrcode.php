@@ -41,6 +41,7 @@ $string['linkcopied'] = 'Link copied to clipboard';
 $string['logo'] = 'Logo';
 $string['logo_desc'] = 'Shown in the center of the QR codes. A square SVG works best. Without an uploaded logo, the Moodle logo is used.';
 $string['pluginname'] = 'QR code';
+$string['preview'] = 'Preview with the new logo';
 $string['privacy:metadata'] = 'The qrcode block only displays information about a course, but does not effect or store any personal data.';
 $string['qrcode:addinstance'] = 'Add a new QR code block';
 $string['qrcode:download'] = 'Download the QR code';
