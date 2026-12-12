@@ -15,3 +15,8 @@
 .fitem.form-switch .form-check {
     padding-left: 2.5em;
 }
+
+/* Download dialog: between the small (300px) and the default (500px) Bootstrap modal. */
+.block_qrcode-download {
+    --bs-modal-width: 25rem;
+}

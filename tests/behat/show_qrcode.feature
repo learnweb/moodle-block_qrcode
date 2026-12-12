@@ -25,7 +25,7 @@ Feature: Display the QR code block
     Given I log in as "student1"
     And I am on "Course 1" course homepage
     Then ".block_qrcode-code" "css_element" should be visible
-    And "Download" "button" should not exist
+    And "Download QR code" "button" should not exist
     And I log out
     And I log in as "student2"
     And I am on "Course 1" course homepage

@@ -1,0 +1,72 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_qrcode/download_modal
+
+    Body of the download dialog: preview, format, size and the link.
+
+    Context variables required for this template:
+    * svg - The QR code as SVG markup
+    * url - The URL the QR code leads to
+    * id - Id of the block instance, to keep element ids unique
+
+    Example context (json):
+    {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 29 29\"><rect width=\"29\" height=\"29\" fill=\"#fff\"/><path fill=\"#000\" d=\"M4 4h7v7h-7z\"/></svg>",
+        "url": "https://moodle.example.org/course/view.php?id=2&utm_source=block_qrcode",
+        "id": 4
+    }
+}}
+<div class="vstack gap-3">
+    <div class="block_qrcode-code w-50 mx-auto" role="img" aria-label="{{#str}}img_tag_alt, block_qrcode{{/str}}">
+        {{{svg}}}
+    </div>
+
+    <div>
+        <div class="form-label small mb-1" id="block_qrcode-format-{{id}}">{{#str}}format, block_qrcode{{/str}}</div>
+        <div class="btn-group btn-group-sm w-100" role="group" aria-labelledby="block_qrcode-format-{{id}}">
+            <input type="radio" class="btn-check" name="block_qrcode_format" id="block_qrcode-png-{{id}}" value="png" checked>
+            <label class="btn btn-outline-primary" for="block_qrcode-png-{{id}}">PNG</label>
+            <input type="radio" class="btn-check" name="block_qrcode_format" id="block_qrcode-svg-{{id}}" value="svg">
+            <label class="btn btn-outline-primary" for="block_qrcode-svg-{{id}}">SVG</label>
+        </div>
+        <div class="form-text">{{#str}}formathint, block_qrcode{{/str}}</div>
+    </div>
+
+    <fieldset data-region="sizes">
+        <div class="form-label small mb-1" id="block_qrcode-size-{{id}}">{{#str}}size, block_qrcode{{/str}}</div>
+        <div class="btn-group btn-group-sm w-100" role="group" aria-labelledby="block_qrcode-size-{{id}}">
+            <input type="radio" class="btn-check" name="block_qrcode_size" id="block_qrcode-300-{{id}}" value="300">
+            <label class="btn btn-outline-primary" for="block_qrcode-300-{{id}}">
+                {{#str}}size_small, block_qrcode{{/str}}<span class="d-block small">300 px</span>
+            </label>
+            <input type="radio" class="btn-check" name="block_qrcode_size" id="block_qrcode-600-{{id}}" value="600" checked>
+            <label class="btn btn-outline-primary" for="block_qrcode-600-{{id}}">
+                {{#str}}size_medium, block_qrcode{{/str}}<span class="d-block small">600 px</span>
+            </label>
+            <input type="radio" class="btn-check" name="block_qrcode_size" id="block_qrcode-1200-{{id}}" value="1200">
+            <label class="btn btn-outline-primary" for="block_qrcode-1200-{{id}}">
+                {{#str}}size_large, block_qrcode{{/str}}<span class="d-block small">1200 px</span>
+            </label>
+        </div>
+    </fieldset>
+
+    <div>
+        <label class="form-label small mb-1" for="block_qrcode-link-{{id}}">{{#str}}link, block_qrcode{{/str}}</label>
+        <input type="text" class="form-control form-control-sm" id="block_qrcode-link-{{id}}" value="{{url}}" readonly>
+    </div>
+</div>

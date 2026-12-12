@@ -1,0 +1,36 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_qrcode/download_modal_footer
+
+    Footer of the download dialog: copy the link or download the QR code.
+
+    Context variables required for this template:
+    * id - Id of the block instance, the same as in block_qrcode/download_modal
+
+    Example context (json):
+    {
+        "id": 4
+    }
+}}
+<button type="button" class="btn btn-sm btn-secondary" data-action="copytoclipboard"
+    data-clipboard-target="#block_qrcode-link-{{id}}" data-clipboard-success-message="{{#str}}linkcopied, block_qrcode{{/str}}">
+    {{#pix}}t/copy, core{{/pix}}{{#str}}copylink, block_qrcode{{/str}}
+</button>
+<button type="button" class="btn btn-sm btn-primary" data-action="block_qrcode/save">
+    {{#pix}}t/download, core{{/pix}}{{#str}}download, block_qrcode{{/str}}
+</button>

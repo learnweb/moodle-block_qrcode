@@ -48,12 +48,20 @@ class block_qrcode extends block_base {
         // Setting of this block instance. Unedited blocks follow use_logo.
         $uselogo = (bool) ($this->config->uselogo ?? get_config('block_qrcode', 'use_logo'));
         $logo = $uselogo ? logo::for_block($this->context) : null;
-        $url = $this->get_target_url();
+        $url = $this->get_target_url()->out(false);
+        // File name from the course short name or activity/category name: decode entities, keep only letters and digits.
+        $name = html_entity_decode($this->page->context->get_context_name(false, true, false), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $name = trim(preg_replace('/[^\p{L}\p{N}]+/u', '-', $name), '-');
+
+        $mustachedata = [
+            'svg' => generator::svg($url, $logo),
+            'url' => $url,
+            'filename' => clean_filename('QrCode_' . $name),
+            'instanceid' => $this->instance->id,
+            'candownload' => has_capability('block/qrcode:download', $this->context),
+        ];
         $this->content = (object) [
-            'text' => $OUTPUT->render_from_template('block_qrcode/qrcode', [
-                'svg' => generator::svg($url->out(false), $logo),
-            ]),
-            'footer' => '',
+            'text' => $OUTPUT->render_from_template('block_qrcode/qrcode', $mustachedata),
         ];
         return $this->content;
     }
