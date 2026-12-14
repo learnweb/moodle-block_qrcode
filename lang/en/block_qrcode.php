@@ -15,40 +15,38 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * This file contains language strings used in the qrcode block
+ * Language strings of the QR code block.
  *
  * @package block_qrcode
  * @copyright 2017 T Gunkel
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-$string['allow_customlogo'] = 'Allow Customlogo';
-$string['allow_customlogo_help'] = 'If the checkbox is checked, it allows teachers to upload a custom logo to be shown in the QR code';
-$string['cachedef_qrcodes'] = 'Cache for the QR codes';
+$string['allowcustomlogo'] = 'Allow logos per block';
+$string['allowcustomlogo_desc'] = 'Teachers can upload their own logo for a QR code block. It replaces the site logo in that block.';
+$string['cachedef_qrcodes'] = 'Generated QR codes';
 $string['copylink'] = 'Copy link';
-$string['customlogo'] = 'Custom logo';
-$string['customlogo_desc'] = 'Upload an image here to use your own logo in the QR code. A square SVG or PNG works best.';
-$string['customwwwroot'] = 'Custom Moodle base URL for course link';
-$string['customwwwroot_desc'] = 'This defines the Moodle base URL that is used for the generation of the course link URL in the QR code. In other words, this value becomes the prefix for /course/view.php?id=12345 in the QR code URL. If this setting is empty, the current value of $CFG->wwwroot is used instead. Current value of $CFG->wwwroot: {$a}';
+$string['customlogo'] = 'Own logo';
+$string['customlogo_desc'] = 'Replaces the site logo in this QR code. Square SVG or PNG logos work best.';
+$string['customwwwroot'] = 'Base URL of the links';
+$string['customwwwroot_desc'] = 'The address at the start of every link in the QR codes, for example a short domain that redirects to this site. Leave empty to use the address of this site ({$a}).';
 $string['download'] = 'Download';
 $string['downloadqrcode'] = 'Download QR code';
-$string['editblock'] = 'Edit QR code block';
 $string['format'] = 'Format';
 $string['formathint'] = 'PNG works everywhere. SVG scales to any size without losing quality, best for print.';
-$string['img_tag_alt'] = 'QR code';
 $string['link'] = 'Link';
 $string['linkcopied'] = 'Link copied to clipboard';
 $string['logo'] = 'Logo';
-$string['logo_desc'] = 'Shown in the center of the QR codes. A square SVG works best. Without an uploaded logo, the Moodle logo is used.';
+$string['logo_desc'] = 'Shown in the center of the QR codes. Square SVG or PNG logos work best. Without a logo, the Moodle logo is used.';
 $string['pluginname'] = 'QR code';
 $string['preview'] = 'Preview with the new logo';
-$string['privacy:metadata'] = 'The qrcode block only displays information about a course, but does not effect or store any personal data.';
+$string['privacy:metadata'] = 'The QR code block does not store any personal data.';
+$string['qrcode'] = 'QR code';
 $string['qrcode:addinstance'] = 'Add a new QR code block';
 $string['qrcode:download'] = 'Download the QR code';
 $string['size'] = 'Size';
-$string['size_large'] = 'Large';
-$string['size_medium'] = 'Medium';
-$string['size_small'] = 'Small';
-$string['use_logo'] = 'Use logo';
-$string['use_logo_help'] = 'If the checkbox is checked, a logo is shown in the QR code. By default the moodle logo is shown but you can upload a custom logo.';
+$string['sizelarge'] = 'Large';
+$string['sizemedium'] = 'Medium';
+$string['sizesmall'] = 'Small';
 $string['uselogo'] = 'Show logo';
+$string['uselogo_desc'] = 'Shows a logo in the center of the QR codes. Teachers can switch it on or off for each block.';

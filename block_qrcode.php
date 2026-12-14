@@ -23,6 +23,7 @@ use core\url;
  *
  * @package block_qrcode
  * @copyright 2017 T Gunkel
+ * @copyright 2026 Tamaro Walter
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class block_qrcode extends block_base {
