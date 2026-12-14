@@ -19,6 +19,7 @@
  *
  * @package block_qrcode
  * @copyright 2017 T Gunkel
+ * @copyright 2026 Tamaro Walter
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -29,8 +30,8 @@ defined('MOODLE_INTERNAL') || die;
 if ($ADMIN->fulltree) {
     $settings->add(new admin_setting_configcheckbox(
         'block_qrcode/use_logo',
-        new lang_string('use_logo', 'block_qrcode'),
-        new lang_string('use_logo_help', 'block_qrcode'),
+        new lang_string('uselogo', 'block_qrcode'),
+        new lang_string('uselogo_desc', 'block_qrcode'),
         '1'
     ));
 
@@ -47,8 +48,8 @@ if ($ADMIN->fulltree) {
 
     $settings->add(new admin_setting_configcheckbox(
         'block_qrcode/allow_customlogo',
-        new lang_string('allow_customlogo', 'block_qrcode'),
-        new lang_string('allow_customlogo_help', 'block_qrcode'),
+        new lang_string('allowcustomlogo', 'block_qrcode'),
+        new lang_string('allowcustomlogo_desc', 'block_qrcode'),
         '0'
     ));
 

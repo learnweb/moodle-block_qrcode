@@ -15,18 +15,11 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * This file contains a class to edit a QR code block instance.
- *
- * @package block_qrcode
- * @copyright 2017 T Gunkel
- * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
-
-/**
  * Form for editing a QR code block: logo on or off and, if the admin allows it, an own logo.
  *
  * @package block_qrcode
  * @copyright 2017 T Gunkel
+ * @copyright 2026 Tamaro Walter
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class block_qrcode_edit_form extends block_edit_form {
@@ -36,7 +29,7 @@ class block_qrcode_edit_form extends block_edit_form {
      * @param MoodleQuickForm $mform
      */
     protected function specific_definition($mform) {
-        $mform->addElement('header', 'configheader', get_string('editblock', 'block_qrcode'));
+        $mform->addElement('header', 'configheader', get_string('blocksettings', 'block'));
 
         $mform->addElement('advcheckbox', 'config_uselogo', get_string('uselogo', 'block_qrcode'), '', [
             'parentclass' => 'form-switch',
